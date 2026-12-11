@@ -1,3 +1,6 @@
+
+#define DEMON_TRAIT_SOURCE "Demontraitgrant - "
+
 //-=+=-=+=-=+-=+=- SUMMON
 /datum/demon_utterance/summon
 	speech_commands = list("summon something")
@@ -32,9 +35,9 @@
 			continue
 		to_summon_in += summon_turf
 
-	for(var/i in 1 to max_summons)//UNFINISHED!CONTINUE FROM HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	for(var/i in 1 to max_summons)//UNFINISHED!CONTINUE FROM HERE!!!!!!!!!!!!!!!!!!!!!!!!!!or maybe finished i don't fucking know, double check it later
 		if(!length(to_summon_in))
-			break
+			break //Gotta figure out what i intended to put here. Also, something bugged when returning stashed changes on github
 
 //		var/atom/summoned_object_type = summon_type// replace all of summoned_object_type with summon_type as it is no longer random picked from a list
 		var/turf/spawn_place = pick(to_summon_in)
@@ -104,9 +107,9 @@
 // for unlimited targets just put a very big number there
 	max_summons = 6
 // how long do summoned objects persist. 0 for infinite
-	summon_lifespan = 6 SECONDS
+	duration = 6 SECONDS
 // multiplies the summon lifespan. made a separate variable for some complex stat fuckery that i might implement someday
-	summon_lifespan_multiplier = 3
+	duration_multiplier = 3
 	dont_summon_on_walls = TRUE
 	use_target_factions = TRUE
 
@@ -118,9 +121,9 @@
 // for unlimited targets just put a very big number there
 	max_summons = 14
 // how long do summoned objects persist. 0 for infinite
-	summon_lifespan = 0
+	duration = 0
 // multiplies the summon lifespan. made a separate variable for some complex stat fuckery that i might implement someday
-	summon_lifespan_multiplier = 0
+	duration_multiplier = 0
 	dont_summon_on_walls = TRUE
 	use_target_factions = TRUE
 
@@ -130,17 +133,44 @@
 /datum/demon_utterance/trait
 	speech_commands = list("give me trait")
 	effect_message = "Attempts give it's target a trait"
-	effect_range = 2
-// for unlimited targets just put a very big number there
+	effect_range = 6
 	duration = 6 SECONDS //should be like from 3 to 12
 	duration_multiplier = 3 //2 to 4
 	must_have_a_target = TRUE
-	var/list/traits_to_grant //the traits themselves.
+	var/list/traits_to_grant = list(TRAIT_DISCOORDINATED_TOOL_USER, TRAIT_UNHUSKABLE, TRAIT_FAKEDEATH) //the traits themselves.
+	var/list/possible_traits_pool // traits that can be randomly sellected from
 
 
+/datum/demon_utterance/trait/perform_utterance_effect(atom/movable/parent,mob/living/commander,mob/living/target)
+//	. = ..()
+	var/total_lifespan = duration * duration_multiplier
+//different sources from different commands so one trait utterance doesn't get rid of the other one unless they coincidentally have the same command
+	var/traits_source = DEMON_TRAIT_SOURCE + speech_commands[1]
+//	var/has_trait_already = FALSE
+// checks if the target has any traits from this utterance already
+	for (var/T in target._status_traits)
+		var/list/sourcelist = GET_TRAIT_SOURCES(target, T)
+		if (sourcelist.Find(traits_source))
+//			has_trait_already = TRUE
+			parent.audible_message(span_hear("The target, [target], already has a trait the demon is trying to grant. removing it"))
+			REMOVE_TRAITS_IN(target, traits_source)
+			return
+//			break
 
+//maybe a more optimised way of doing this would be getting the number of traits, then removing all of the ones granted by the demon, and then seeing if the number
+//changed to determine if there were any and see whether the proc should proceed. But i'm not sure how many false positives this would lead to yet
 
+// if total lifespan is zero, also make the demon check all possible targets in range for having it's trait, and if there are any,
+// remove those traits regardless of that object being a primary target or not
 
+// granting the traits if there were none previously
+	target.add_traits(traits_to_grant, traits_source) //different sources from different commands
+	parent.audible_message(span_hear("Trying to grant a trait. parent is [parent], commander is [commander], there are [traits_to_grant.len] traits to grant."))
+
+	if (total_lifespan > 0)
+		sleep (total_lifespan SECONDS)
+		REMOVE_TRAITS_IN(target, traits_source)
+		parent.audible_message(span_hear("The demon in [parent] is removing the traits it granted as [total_lifespan] seconds passed."))
 
 
 

@@ -57,7 +57,7 @@ if you're going to change this code, announce it to the players because all of t
 	icon = 'icons/obj/weapons/club.dmi'
 	icon_state = "hypertool"
 	inhand_icon_state = "hypertool"
-	var/rng_min = 0
+	var/rng_min = 1 //0 causes bugs with the number frequency tester thing
 	var/rng_max = 10
 	var/rng_seed_from = 1
 	var/rng_seed_to = 50
@@ -69,7 +69,7 @@ if you're going to change this code, announce it to the players because all of t
 	if (show_numbers_instead_of_distribution)
 		for(var/i=rng_seed_from, i<rng_seed_to, i++)
 			var/number = pseudo_random_mod(i,rng_min,rng_max)
-			to_chat(user, span_warning("The randomly generated number is: " + number))
+			to_chat(user, span_warning("The randomly generated number is: [number]"))
 	else
 //		var/range = rng_max-rng_min
 //		var/list/distribution = new/list(range + 1)
@@ -83,9 +83,9 @@ if you're going to change this code, announce it to the players because all of t
 //counting the random numbers
 		for(var/i=rng_seed_from, i<rng_seed_to, i++)
 //			var/r_number = pseudo_random_mod(i,rng_min,rng_max)
-			distribution[pseudo_random_mod(i,rng_min,rng_max)] += 1
+			distribution[pseudo_random_mod(i,rng_min,rng_max) - rng_min + 1] += 1
 //output the distribution when the counting is done
-		for(var/dist_number in distribution)
+		for(var/dist_number = rng_min, dist_number<=rng_max, dist_number++)
 			to_chat(user, span_warning("The number [dist_number] appears [distribution[dist_number]] times." ))
 
 
