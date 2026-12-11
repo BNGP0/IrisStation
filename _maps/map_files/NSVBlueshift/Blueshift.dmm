@@ -1203,6 +1203,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/wood,
 /area/station/service/lawoffice)
 "ame" = (
@@ -5189,6 +5190,7 @@
 /obj/structure/table/reinforced,
 /obj/item/binoculars,
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted,
+/obj/machinery/phone_base/rotary/head_of_staff,
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "bbH" = (
@@ -8128,6 +8130,7 @@
 /obj/effect/turf_decal/siding/purple{
 	dir = 4
 	},
+/obj/machinery/phone_base/rotary/head_of_staff,
 /turf/open/floor/iron,
 /area/station/command/heads_quarters/rd)
 "bEK" = (
@@ -13847,6 +13850,7 @@
 	pixel_y = -3
 	},
 /obj/item/flashlight/pen,
+/obj/machinery/phone_base/rotary/head_of_staff,
 /turf/open/floor/carpet/blue,
 /area/station/command/heads_quarters/cmo)
 "cFU" = (
@@ -14681,6 +14685,7 @@
 /area/space/nearstation)
 "cNf" = (
 /obj/structure/table/reinforced,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron,
 /area/station/engineering/break_room)
 "cNj" = (
@@ -31333,6 +31338,7 @@
 	req_access = list("science");
 	name = "Research Lab Desk"
 	},
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/science/lab)
 "fYm" = (
@@ -31487,6 +31493,7 @@
 	},
 /obj/item/lighter,
 /obj/effect/turf_decal/siding/thinplating/dark,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/common/night_club)
 "fZv" = (
@@ -49784,11 +49791,6 @@
 /area/station/science/robotics)
 "jCr" = (
 /obj/structure/table/reinforced,
-/obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
-	pixel_x = -3;
-	pixel_y = 8
-	},
 /obj/item/cigarette/cigar/havana{
 	pixel_x = -3
 	},
@@ -49796,6 +49798,7 @@
 	pixel_x = 3
 	},
 /obj/item/cigarette/cigar,
+/obj/machinery/phone_base/rotary/head_of_staff,
 /turf/open/floor/carpet/red,
 /area/station/command/heads_quarters/hos)
 "jCs" = (
@@ -55094,6 +55097,7 @@
 	name = "Robotics Desk";
 	req_access = list("robotics")
 	},
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/science/robotics)
 "kyS" = (
@@ -59528,6 +59532,7 @@
 /obj/effect/decal/cleanable/dirt{
 	icon_state = "dirt-flat-1"
 	},
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/carpet,
 /area/station/service/chapel/office)
 "lsM" = (
@@ -65572,6 +65577,7 @@
 /obj/machinery/door/firedoor,
 /obj/item/folder/white,
 /obj/item/reagent_containers/hypospray/medipen,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/medical/medbay/lobby)
 "mDn" = (
@@ -71252,6 +71258,7 @@
 /obj/item/radio/intercom,
 /obj/item/clipboard,
 /obj/item/toy/figure/psychologist,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/carpet,
 /area/station/medical/psychology)
 "nIX" = (
@@ -74264,6 +74271,7 @@
 	name = "Bar Shutters"
 	},
 /obj/effect/landmark/start/hangover,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/service/bar)
 "olj" = (
@@ -107277,6 +107285,7 @@
 	name = "Captain's Desk";
 	req_access = list("captain")
 	},
+/obj/machinery/phone_base/rotary/head_of_staff,
 /turf/open/floor/carpet/blue,
 /area/station/command/heads_quarters/captain/private)
 "uwa" = (
@@ -108099,11 +108108,6 @@
 /area/station/maintenance/aft/upper)
 "uDH" = (
 /obj/structure/table/reinforced,
-/obj/item/phone{
-	desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in.";
-	pixel_x = -3;
-	pixel_y = 3
-	},
 /obj/item/cigarette/cigar/havana{
 	pixel_x = 2
 	},
@@ -108114,6 +108118,7 @@
 	pixel_x = 6
 	},
 /obj/effect/turf_decal/tile/yellow/full,
+/obj/machinery/phone_base/rotary/head_of_staff,
 /turf/open/floor/iron/large,
 /area/station/command/heads_quarters/ce)
 "uDU" = (
@@ -110137,6 +110142,7 @@
 	name = "Genetics Desk";
 	req_access = list("genetics")
 	},
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/science/genetics)
 "uYD" = (
@@ -111275,6 +111281,7 @@
 	},
 /obj/structure/table/wood,
 /obj/item/storage/photo_album/library,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/carpet,
 /area/station/service/library)
 "vkC" = (
@@ -121360,6 +121367,7 @@
 /obj/structure/table/reinforced,
 /obj/item/folder/blue,
 /obj/item/pen/blue,
+/obj/machinery/phone_base/rotary,
 /turf/open/floor/iron/dark,
 /area/station/tcommsat/computer)
 "xdC" = (
